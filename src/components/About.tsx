@@ -7,6 +7,8 @@ const pildoras = {
     ["PHP", "#777bb4"],
     ["WordPress", "#3b9ad9"],
     ["MySQL", "#4479a1"],
+    ["WooCommerce", "#96588a"],
+    ["Elementor", "#92003b"],
   ],
   "Systems & tools": [
     ["Git & GitHub", "#f05032"],
@@ -14,6 +16,7 @@ const pildoras = {
     ["Networks", "#6fcf8f"],
     ["SAP", "#0a6ed1"],
     ["GA4", "#f9ab00"],
+    ["AI automations", "#d97757"],
   ],
   "Learning now": [
     ["React", "#61dafb"],
@@ -25,7 +28,6 @@ const pildoras = {
     ["Node.js", "#5fa04e"],
     ["Prisma", "#5a67d8"],
     ["PostgreSQL", "#4169e1"],
-    ["WooCommerce", "#96588a"],
     ["C# / .NET", "#9b4f96"],
   ],
 };

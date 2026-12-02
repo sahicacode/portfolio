@@ -15,7 +15,7 @@ export const experiencia: Puesto[] = [
     puesto: "Web Developer (internship)",
     empresa: "Tutrocito",
     lugar: "Seville",
-    detalle: "WordPress and WooCommerce shops, PHP and JavaScript, UX/UI, and AI automations for daily tasks.",
+    detalle: "Online furniture shop on WordPress, WooCommerce and Elementor: Black Friday campaign pages and discount codes, Doofinder search and AI assistant tuning, a mobile-first prototype for the 3D configurator, and AI automations that flag order errors before production.",
     area: "Web",
   },
   {

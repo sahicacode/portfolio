@@ -108,6 +108,20 @@ function enviar_correo(string $para, string $asunto, string $cuerpo, array $cab)
     return $bien;
 }
 
+/** Deja una copia en panel.sahica.com → Mensajes, que avisa en el móvil. La clave sale de config-sahica.php (igual que clave_web() en el panel). */
+function dejar_en_panel(array $mensaje): bool {
+    $base = (string)(sahica_config()['clave_api'] ?? '');
+    if (strlen($base) < 32) return false;
+    $ch = curl_init('https://sahica.com/api/mensaje.php');
+    curl_setopt_array($ch, [CURLOPT_POST => true, CURLOPT_RETURNTRANSFER => true, CURLOPT_TIMEOUT => 5, CURLOPT_USERAGENT => 'portfolio.sahica.com',
+        CURLOPT_POSTFIELDS => json_encode(['web' => 'portfolio'] + $mensaje, JSON_UNESCAPED_UNICODE | JSON_INVALID_UTF8_SUBSTITUTE),
+        CURLOPT_HTTPHEADER => ['Content-Type: application/json', 'X-Clave: ' . hash_hmac('sha256', 'mensajes:portfolio', $base)]]);
+    $res = curl_exec($ch); curl_close($ch);
+    $bien = $res !== false && (json_decode((string)$res, true)['ok'] ?? false) === true;
+    if (!$bien) error_log('contacto.php: el mensaje no ha llegado al panel');
+    return $bien;
+}
+
 if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST') { header('Allow: POST', true, 405); exit; }
 if (campo('website', 50) !== '') responder(true, 'Thanks! I got your message and will reply soon.'); // trampa para robots
 
@@ -132,7 +146,10 @@ $cab = [
     'Content-Type: text/plain; charset=UTF-8',
     'Content-Transfer-Encoding: 8bit',
 ];
-if (!enviar_correo(PARA, "Portfolio: mensaje de $nombre1", $texto, $cab)) {
+$empresa = campo('company', 160);
+$en_panel = dejar_en_panel(['nombre' => $nombre1, 'email' => $email, 'asunto' => $empresa !== '' ? 'Empresa: ' . $empresa : '', 'mensaje' => $mensaje]);
+$por_correo = enviar_correo(PARA, "Portfolio: mensaje de $nombre1", $texto, $cab);
+if (!$en_panel && !$por_correo) {
     responder(false, 'The message could not be sent right now. Please email me at ' . PARA . '.', 500);
 }
 responder(true, 'Thanks! I got your message and will reply soon.');

@@ -18,7 +18,8 @@ export default function Cookies() {
       <h2 id="contact-form">Contact form</h2>
       <p>
         If you write to me through the form, I receive your name, email, company (if you add it) and message by email at
-        my personal inbox. I only use them to answer you, and I delete them when they&apos;re no longer needed. Nothing
+        my personal inbox and in my private dashboard on the same hosting. I only use them to answer you, and I delete
+        them when they&apos;re no longer needed (after one year at most in the dashboard). Nothing
         is added to a mailing list or shared with anyone. The site is hosted by Hostinger (EU), which sends the email.
       </p>
       <p>
